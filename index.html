@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fitting Workshop Simulation</title><link rel="stylesheet" href="style.css"></head><body>
+<header>Fitting Workshop Simulation <a href="../index.html" style="font-size:1rem">Return to dashboard</a></header>
+<div class="page" id="home"><p>Choose an operation to begin.</p><div id="cards"></div></div>
+<div class="page" id="lab" hidden>
+<button id="back">Back to operations</button><h1 id="title"></h1>
+<div class="grid"><main><div id="fs"><div id="stage"></div><div id="fsbar"><button id="fsplay">Pause</button><input id="fsslide" type="range" min="0" max="1000" value="0" aria-label="Move the process by hand"><button id="fsexit">Exit full screen</button></div></div><p hidden id="status" aria-live="polite"></p><progress id="bar" max="100" value="0"></progress>
+<div id="pad"><label>Depth of cut (green mark) <b id="depv">100%</b><input id="depth" type="range" min="10" max="100" step="5" value="100"></label><label>Tool or job angle <b id="angv"></b><input id="angle" type="range"></label><label>Move left / right (X)<input id="sx" type="range" min="-1.6" max="1.6" step="0.1" value="0"></label><label>Lift tool up (Y)<input id="sy" type="range" min="0" max="1.6" step="0.1" value="0"></label><label>Move back / front (Z)<input id="sz" type="range" min="-1.6" max="1.6" step="0.1" value="0"></label><label>Rotate setup<input id="sr" type="range" min="-3" max="3" step="0.05" value="0"></label><p><button id="centre">Centre tool</button> <b id="pos"></b></p></div>
+<p><button id="dark">☀ / ☾ Dark mode</button><button id="full">⛶ Full screen</button><button id="cam">Reset camera</button>
+</p>
+<p><button id="gbtn">Graph</button><button id="save">Save run to compare</button><button id="wipe">Clear comparison</button></p>
+<canvas id="graph" width="800" height="180" hidden></canvas>
+<table id="runs"></table></main>
+<aside><p>Tool: <b id="tool"></b></p><label>Material<select id="mat"></select></label>
+<button id="auto" title="The computer demonstrates the operation">Auto mode</button><button id="man" title="You move the tool with a slider">Manual mode</button>
+<div><button id="start">Start simulation</button><button id="reset">Reset</button></div>
+<label id="manual">Drag to work the tool<input id="slide" type="range" min="0" max="1000" value="0"></label>
+<button id="up">Fit workpiece vertically</button>
+<button id="ba">View before / after</button>
+<label>Speed <b id="ratev">1×</b><input id="rate" type="range" min="0.25" max="3" step="0.25" value="1"></label>
+<div id="views">View: <button data-v="3D">3D</button><button data-v="Front">Front</button><button data-v="Side">Side</button><button data-v="Top">Top</button></div>
+<button id="level">Show advanced controls</button>
+<div class="adv">
+
+
+<label>Force<select id="force"><option>light</option><option selected>medium</option><option>heavy</option></select></label>
+<label id="tpi">Blade teeth per inch<select><option>18</option><option selected>24</option><option>32</option></select></label><label id="grade">File grade<select><option>rough</option><option selected>second-cut</option><option>smooth</option></select></label><label id="method">Filing method<select><option>straight</option><option selected>cross</option><option>draw</option></select></label><label id="grit">Wheel grit<select><option>36</option><option selected>60</option><option>120</option></select></label><label id="speed">Wheel speed<select><option>low</option><option selected>normal</option><option>high</option></select></label>
+<button id="motor">Start motor</button>
+<div><button id="prev">Previous step</button><button id="next">Next step</button></div>
+<p id="strokes"></p><label>Tool load (illustration)<progress id="load" max="100" value="0"></progress></label></div></aside></div>
+<nav hidden id="tabs" style="display:block;border-right:0"></nav><div hidden id="info"></div></div>
+<script src="three-lib.js"></script><script src="engine.js"></script></body></html>
